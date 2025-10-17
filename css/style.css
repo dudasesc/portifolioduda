@@ -1,0 +1,244 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* O BLOCO transform: scale FOI MANTIDO REMOVIDO PARA EVITAR FALHAS NO GITHUB PAGES */
+
+body {
+  /* Fonte base MUITO maior: 125% (equivale a 20px) */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #cce7ff; /* azul bebê */
+  color: #333;
+  line-height: 1.9; /* Maior espaçamento entre linhas para leitura */
+  min-height: 100vh;
+  font-size: 125%; 
+  width: 100%;
+  overflow-x: hidden; 
+}
+
+/* Header e menu... */
+header, nav {
+  width: 100%;
+}
+
+header {
+  background-color: #99ccff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2); /* Sombra mais forte */
+}
+
+/* Menu fixo no topo com linha mais fina (agora mais grosso) */
+nav {
+  position: fixed;    
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  background-color: #a8d8ff; 
+  padding: 12px 20px; /* Padding MAIOR */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15); 
+}
+
+/* Ícone do menu sempre visível */
+.menu-toggle {
+  font-size: 36px; /* Ícone muito maior */
+  cursor: pointer;
+  display: block;
+  color: #004a7c;
+}
+
+/* Lista de links inicialmente escondida e sem bolinhas */
+.menu {
+  list-style: none;
+  display: none;
+  flex-direction: column;
+  background-color: #a8d8ff;
+  position: absolute;
+  top: 65px; /* Ajustado para o padding maior do nav */
+  left: 0;
+  width: 300px; /* Largura do menu muito maior */
+  padding: 15px 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+.menu li {
+  padding: 12px 30px; /* Padding do item maior */
+  list-style: none;
+}
+
+.menu li a {
+  text-decoration: none;
+  color: #004a7c;
+  font-weight: 700; /* Fonte mais bold */
+  font-size: 1.25rem; /* Texto do link maior */
+  transition: color 0.3s;
+}
+
+.menu li a:hover {
+  color: #007bff;
+}
+
+/* Menu ativo: aparece */
+.menu.active {
+  display: flex;
+}
+
+/* Main */
+main {
+  max-width: 1200px; /* Largura máxima muito maior para o conteúdo */
+  margin: 4rem auto; /* Margem superior/inferior muito maior */
+  padding: 0 2rem; 
+}
+
+/* Seções */
+section {
+  background-color: #e6f0ff;
+  border-radius: 25px; /* Aumentei o border-radius */
+  padding: 4rem; /* Padding interno MUITO maior */
+  margin-bottom: 4rem; /* Espaçamento entre seções muito maior */
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2); /* Sombra mais forte */
+  text-align: center;
+}
+
+/* Títulos e parágrafos */
+h1, h2 {
+  color: #004d99;
+  margin-bottom: 2rem; /* Margem inferior maior */
+}
+
+h1 {
+    font-size: 3rem; /* Título ENORME */
+}
+
+h2 {
+    font-size: 2.5rem; /* Subtítulo ENORME */
+}
+
+
+p, li {
+  font-size: 1.8rem; /* **Texto PRINCIPAL muito, muito maior** */
+  color: #333;
+  margin-bottom: 1.8rem; 
+}
+
+/* Foto interativa */
+#minha-foto {
+  width: 250px; /* Foto MUITO maior */
+  height: 250px; /* Foto MUITO maior */
+  border-radius: 50%;
+  margin: 2rem 0; /* Margem maior */
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+#minha-foto:hover {
+  transform: scale(1.15); /* Zoom da foto um pouco menor */
+}
+
+.foto-grande {
+  transform: scale(1.5); /* Zoom maior ao clicar */
+}
+
+/* Botão "Clique aqui" */
+.botao-container button {
+  background-color: #004d99;
+  color: white;
+  padding: 1.2rem 2.5rem; /* Botão muito maior */
+  font-size: 1.5rem; /* Texto do botão muito maior */
+  font-weight: 700;
+  border: none;
+  border-radius: 15px; 
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.botao-container button:hover {
+  background-color: #0066cc;
+  transform: scale(1.08); 
+}
+
+/* Caixa de mensagem */
+#mensagem-box {
+  display: none;
+  background-color: #e6f0ff;
+  border: 4px solid #004d99; /* Borda mais grossa */
+  border-radius: 20px; /* Borda mais arredondada */
+  padding: 2.5rem; /* Padding interno maior */
+  margin: 3rem auto; /* Margem maior */
+  max-width: 450px; /* Largura maior */
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3); 
+}
+
+#mensagem-box button {
+  margin-top: 20px;
+  padding: 0.8rem 1.5rem;
+  font-size: 1.2rem; /* Texto do botão maior */
+  border: none;
+  background-color: #004d99;
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+#mensagem-box button:hover {
+  background-color: #0066cc;
+}
+
+/* Botão voltar ao topo ajustado */
+#backToTop {
+  position: fixed;
+  bottom: 160px; /* Mais acima */
+  right: 50px; /* Mais à direita */
+  display: none;
+  padding: 15px 20px;
+  font-size: 20px; /* Texto maior */
+  border: none;
+  border-radius: 10px;
+  background-color: #99ccff;
+  color: #004d99;
+  cursor: pointer;
+  z-index: 1000;
+  transition: background-color 0.3s ease;
+}
+
+#backToTop:hover {
+  background-color: #66b3ff;
+}
+
+/* Footer */
+footer {
+  background-color: #99ccff;
+  color: white;
+  padding: 2rem; /* Padding muito maior */
+  text-align: center;
+  box-shadow: 0 -4px 8px rgba(0,0,0,0.2);
+}
+
+.contato-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contato-lista li {
+  margin-bottom: 20px; /* Espaçamento maior */
+}
+
+.contato-lista a {
+  color: #004d99;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.4rem; /* Link muito maior */
+}
+
+.contato-lista a:hover {
+  color: #007bff;
+}
